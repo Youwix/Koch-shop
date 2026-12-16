@@ -21,7 +21,6 @@ button:hover{filter:brightness(1.15);transform:translateY(-1px)}
 label{display:block;color:#9ca3af;font-size:13px;font-weight:700;margin-bottom:10px}
 .err{color:#f87171;text-align:center;min-height:16px;margin-top:8px;font-weight:700}
 
-/* ФОН С АНИМАЦИЕЙ */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 radial-gradient(circle at 15% 20%,rgba(139,92,246,.12),transparent 40%),
 radial-gradient(circle at 85% 15%,rgba(236,72,153,.1),transparent 35%),
@@ -39,6 +38,27 @@ radial-gradient(circle at 50% 90%,rgba(59,130,246,.08),transparent 40%),
 .tabs button{flex:1;background:#252938;color:#9ca3af}
 .tabs button.on,.nav button.on{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 4px 14px rgba(99,102,241,.3)}
 
+/* ЭКРАН ПРИВЕТСТВИЯ */
+#splash{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;background:
+radial-gradient(circle at 50% 40%,rgba(139,92,246,.35),transparent 55%),
+linear-gradient(135deg,#141721,#1d1430,#0f1117);
+animation:splashBg 3s ease infinite alternate}
+@keyframes splashBg{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(30deg)}}
+#splash.fade{opacity:0;transition:opacity .5s ease;pointer-events:none}
+.splash-ring{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+background:#1c1f2b;border:3px solid rgba(139,92,246,.45);font-size:42px;overflow:hidden;
+box-shadow:0 0 0 0 rgba(139,92,246,.5);animation:ringPulse 1.6s ease-out infinite}
+.splash-ring img{width:100%;height:100%;object-fit:cover}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(139,92,246,.5)}70%{box-shadow:0 0 0 22px rgba(139,92,246,0)}100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}}
+.splash-hi{margin-top:22px;font-size:20px;font-weight:800;text-align:center;padding:0 20px;
+background:linear-gradient(90deg,#c4b5fd,#f0abfc,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:hiIn .7s ease both}
+@keyframes hiIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.splash-sub{margin-top:8px;color:#9ca3af;font-size:13px;animation:hiIn .9s ease both}
+.splash-bar{margin-top:22px;width:180px;height:4px;border-radius:99px;background:#252938;overflow:hidden}
+.splash-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#ec4899);animation:barRun 1.5s ease-in-out infinite}
+@keyframes barRun{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+
 #top{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:rgba(20,23,33,.85);backdrop-filter:blur(10px);border-bottom:1px solid #2a2f3e}
 .brand{font-weight:800;font-size:17px}
 .nav{flex:1}
@@ -49,7 +69,6 @@ radial-gradient(circle at 50% 90%,rgba(59,130,246,.08),transparent 40%),
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
 h2{font-size:19px;margin:0 0 14px}
 
-/* ПОИСК */
 #searchWrap{margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
 #search{flex:1;min-width:200px}
 #search::placeholder{color:#6b7280}
@@ -103,6 +122,15 @@ h2{font-size:19px;margin:0 0 14px}
 </style>
 </head>
 <body>
+
+<!-- ЭКРАН ПРИВЕТСТВИЯ -->
+<div id="splash" hidden>
+  <div class="splash-ring" id="splashRing">👤</div>
+  <div class="splash-hi" id="splashHi">Добро пожаловать!</div>
+  <div class="splash-sub">Загрузка каталога...</div>
+  <div class="splash-bar"><i></i></div>
+</div>
+
 <div id="auth"><div class="card">
 <h1>🛍️ koch<span>-shop</span></h1>
 <div class="tabs">
@@ -159,6 +187,29 @@ function fmt(ts){return new Date(ts).toLocaleString('ru-RU')}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2000)}
 function vals(o){return Object.keys(o).map(function(k){return o[k]})}
 
+/* ПОКАЗ ПРИВЕТСТВИЯ */
+function showSplash(user, cb){
+  var sp=$('#splash');
+  if(!sp){cb();return}
+  var ring=$('#splashRing');
+  if(user && user.avatar){
+    ring.innerHTML='<img src="'+esc(user.avatar)+'" alt="">';
+  } else {
+    ring.textContent='👤';
+  }
+  $('#splashHi').textContent='Добро пожаловать, '+(user?user.username:'гость')+'!';
+  sp.hidden=false;
+  sp.classList.remove('fade');
+  setTimeout(function(){
+    sp.classList.add('fade');
+    setTimeout(function(){
+      sp.hidden=true;
+      sp.classList.remove('fade');
+      if(cb)cb();
+    }, 500);
+  }, 1600);
+}
+
 function start(){
   if(!window.firebase){
     document.body.innerHTML='<div style="padding:24px;font:15px Arial;background:#0f1117;color:#e5e7eb;min-height:100vh"><h2>Нет интернета или Firebase заблокирован</h2></div>';
@@ -200,15 +251,18 @@ function doAuth(){
     var id=uid();
     fdb.ref('users/'+id).set({id:id,username:u,pass:hsh(p),role:'user'}).then(function(){
       sid=id;try{localStorage.setItem(SK,id)}catch(e){}
-      toast('Добро пожаловать!');
-      $('#p').value='';view='catalog';render();
+      var nu={id:id,username:u,pass:hsh(p),role:'user'};
+      sess=nu;
+      $('#p').value='';view='catalog';
+      showSplash(nu, render);
     });
   }else{
     var f=vals(users).find(function(x){return x.username.toLowerCase()==u.toLowerCase()});
     if(!f||f.pass!=hsh(p)){e.textContent='Неверный логин или пароль';return}
     sid=f.id;try{localStorage.setItem(SK,sid)}catch(e){}
-    sess=f;toast('С возвращением!');
-    $('#p').value='';view='catalog';render();
+    sess=f;
+    $('#p').value='';view='catalog';
+    showSplash(f, render);
   }
 }
 
@@ -231,7 +285,6 @@ function renderApp(){
 function go(v){view=v;renderApp()}
 function logout(){sid=null;sess=null;try{localStorage.removeItem(SK)}catch(e){};render()}
 
-/* КАТАЛОГ С ПОИСКОМ */
 function rCat(){
   var isA=sess.role=='admin';
   var h='<h2>Каталог товаров</h2>';
@@ -363,34 +416,3 @@ function ordI(id){
   '<label>Место встречи<input id="op" placeholder="у входа"></label>'+
   '<div class="err" id="oe"></div>'+
   '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">'+
-  '<button onclick="closeM()">Отмена</button><button class="p" onclick="doOrd()">Подтвердить</button></div></div>';
-  $('#mod').hidden=false;
-}
-function closeM(){$('#mod').hidden=true;$('#mod').innerHTML='';pItem=null}
-
-function doOrd(){
-  var c=$('#oc').value.trim(),pl=$('#op').value.trim(),e=$('#oe');e.textContent='';
-  if(!c){e.textContent='Укажите класс';return}
-  var m=/^(\d{1,2})\s*([А-Яа-яЁёA-Za-z])?$/.exec(c);
-  if(!m){e.textContent='Формат: 5Б';return}
-  if(+m[1]>5){e.textContent='Классы после 5-го не принимаются';return}
-  if(!pl){e.textContent='Укажите место встречи';return}
-  var id=uid();
-  fdb.ref('orders/'+id).set({id:id,userId:sess.id,username:sess.username,itemId:pItem.id,itemTitle:pItem.title,className:c,place:pl,status:'new',reply:'',createdAt:Date.now()});
-  closeM();toast('Заказ оформлен!');view='orders';renderApp();
-}
-
-function saveRep(id){
-  var ta=document.getElementById('r_'+id),sl=document.getElementById('s_'+id);
-  var reply=ta?ta.value.trim():'',status=sl?sl.value:'new';
-  if(reply&&status=='new')status='answered';
-  fdb.ref('orders/'+id).update({reply:reply,status:status});
-  toast('Сохранено');
-}
-
-$('#p').addEventListener('keydown',function(e){if(e.key=='Enter')doAuth()});
-start();
-window.__ok=1;
-</script>
-</body>
-</html>
