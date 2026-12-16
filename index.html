@@ -105,7 +105,6 @@ h2{font-size:19px;margin:0 0 14px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-// ================== ВСТАВЬ СВОЙ КОНФИГ FIREBASE СЮДА ==================
 var firebaseConfig = {
   apiKey: "AIzaSyACryH80htnlFK2bpiGttTfjhuRK7Mw6Jc",
   authDomain: "koch-shop-ecfd0.firebaseapp.com",
@@ -115,7 +114,6 @@ var firebaseConfig = {
   messagingSenderId: "874216525065",
   appId: "1:874216525065:web:0a023005f177a205be17d8"
 };
-// =====================================================================
 
 window.__ok=0;
 onerror=function(m,s,l){if(!window.__ok&&String(m).indexOf('is not defined')>=0)return 1;var d=document.getElementById('errd');if(d){d.style.display='block';d.textContent='ОШИБКА: '+m+' (стр '+l+')';}};
@@ -134,8 +132,8 @@ function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 function vals(o){return Object.keys(o).map(function(k){return o[k]})}
 
 function start(){
-  if(!window.firebase||firebaseConfig.apiKey.indexOf('ВСТАВЬ')>=0){
-    document.body.innerHTML='<div style="padding:24px;font:15px Arial;background:#0f1117;color:#e5e7eb;min-height:100vh"><h2>Нужно вставить конфиг Firebase</h2><p>Открой код и замени блок <b>var firebaseConfig = {...}</b> на свой из консоли Firebase.</p></div>';
+  if(!window.firebase){
+    document.body.innerHTML='<div style="padding:24px;font:15px Arial;background:#0f1117;color:#e5e7eb;min-height:100vh"><h2>Нет интернета или Firebase заблокирован</h2></div>';
     return;
   }
   firebase.initializeApp(firebaseConfig);
@@ -281,7 +279,7 @@ function rAdmO(){
   return arr.map(function(o){
     return '<div class="ord"><div class="top2"><div><b>'+esc(o.itemTitle)+'</b> <span style="color:#6b7280;font-size:12px">· от '+esc(o.username)+'</span></div>'+
     '<span class="st '+o.status+'">'+(ST[o.status]||o.status)+'</span></div>'+
-    '<div class="mt">Класс: <b>'+esc(o.className)+'</b> · Место: <b>'+esc(o.place)+'</b></div>'+
+    '<div class="mt">Класс: <b>'+esc(o.className)+'</b> · Место: <b>'+esc(o.place)+'</b> · '+fmt(o.createdAt)+'</div>'+
     '<label>Ответ заказчику<textarea id="r_'+o.id+'" rows="2">'+esc(o.reply)+'</textarea></label>'+
     '<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><select id="s_'+o.id+'">'+
     Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(o.status==k?' selected':'')+'>'+ST[k]+'</option>'}).join('')+
