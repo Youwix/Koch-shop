@@ -371,48 +371,4 @@ function rAdmO(){
   }).join('');
 }
 
-function rAdm(){
-  var h='<h2>Админ-панель</h2><div class="panel"><h3>➕ Добавить товар</h3><div class="fg">'+
-  '<label>Название<input id="itT"></label><label>Цена<input id="itP" type="number"></label>'+
-  '<label class="s2">Описание<textarea id="itD" rows="2"></textarea></label>'+
-  '<label class="s2">Ссылка на фото<input id="itI" placeholder="https://..."></label>'+
-  '<label class="s2">…или файл<input id="itF" type="file" accept="image/*" onchange="upF(this)"></label>'+
-  '<div class="s2"><button class="p" onclick="addI()">Добавить товар</button></div></div></div>'+
-  '<div class="panel"><h3>📦 Товары ('+vals(items).length+')</h3>';
-  var arr=vals(items).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
-  h+=arr.length?arr.map(function(it){
-    return '<div class="row"><div class="t">'+(it.image?'<img src="'+esc(it.image)+'">':'—')+'</div>'+
-    '<div class="m"><b>'+esc(it.title)+'</b><br>'+(esc(it.desc)||'Без описания')+'</div>'+
-    '<div class="price">'+esc(it.price)+' ₽</div>'+
-    '<button class="d" onclick="delI(this.dataset.id)" data-id="'+it.id+'">Удалить</button></div>'
-  }).join(''):'<div class="empty">Товаров нет</div>';
-  return h+'</div><div class="panel"><h3>🧾 Заказы ('+vals(orders).length+')</h3>'+rAdmO()+'</div>';
-}
-
-function addI(){
-  var t=$('#itT').value.trim(),p=$('#itP').value.trim(),d=$('#itD').value.trim(),u=$('#itI').value.trim();
-  if(!t||!p){toast('Заполните название и цену');return}
-  var id=uid();
-  fdb.ref('items/'+id).set({id:id,title:t,price:p,desc:d,image:u||pImg||'',createdAt:Date.now()});
-  pImg=null;toast('Товар добавлен');
-}
-function upF(inp){
-  var f=inp.files[0];if(!f)return;
-  if(f.size>700*1024){toast('Файл > 700 КБ');inp.value='';return}
-  var r=new FileReader();r.onload=function(){pImg=r.result;toast('Фото загружено')};r.readAsDataURL(f);
-}
-function delI(id){
-  if(!confirm('Удалить?'))return;
-  fdb.ref('items/'+id).remove();toast('Удалено');
-}
-
-function ordI(id){
-  var it=items[id];if(!it)return;
-  pItem=it;
-  $('#mod').innerHTML='<div class="mod"><h2>Оформление заказа</h2>'+
-  '<p><b>'+esc(it.title)+'</b> — <span class="price">'+esc(it.price)+' ₽</span></p>'+
-  '<label>Ваш класс<input id="oc" placeholder="5Б"></label>'+
-  '<p style="font-size:12px;color:#6b7280;margin:-6px 0 10px">⚠️ Только до 5-го класса</p>'+
-  '<label>Место встречи<input id="op" placeholder="у входа"></label>'+
-  '<div class="err" id="oe"></div>'+
-  '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">'+
+fun
