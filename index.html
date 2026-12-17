@@ -6,63 +6,82 @@
 [hidden]{display:none!important}
 input,textarea,select,button{font:inherit;color:#eee;border-radius:8px;border:1px solid #3b2f63;background:#151826;padding:8px}
 input,textarea,select{width:100%;margin:4px 0 10px}
-button{border:0;background:#252938;padding:9px 14px;font-weight:700;cursor:pointer}
+button{border:0;background:#252938;padding:9px 12px;font-weight:700;cursor:pointer}
 .p{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff}
 .d{background:#4c1d1d;color:#fca5a5}
+.s{background:#1e293b;color:#93c5fd;padding:6px 10px;font-size:12px}
 #auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle,#2a1d4d,#0b0d14)}
-.card,.mod{background:#181b29;border:1px solid #6d28d9;border-radius:14px;padding:20px;width:100%;max-width:360px;box-shadow:0 0 25px #6d28d955}
+.card,.mod{background:#181b29;border:1px solid #6d28d9;border-radius:14px;padding:18px;width:100%;max-width:380px;box-shadow:0 0 25px #6d28d955}
 h1,h2{text-align:center;background:linear-gradient(90deg,#a5b4fc,#f0abfc);-webkit-background-clip:text;color:transparent}
 .tabs,.nav{display:flex;gap:6px;flex-wrap:wrap}
 .tabs{margin-bottom:12px}.tabs button{flex:1;background:#232738;color:#aaa}
 .on{background:linear-gradient(135deg,#6366f1,#ec4899)!important;color:#fff!important}
-#top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px;background:#121522;border-bottom:1px solid #3b2f63}
-.nav{flex:1}.nav button{background:transparent;color:#aaa}
+#top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#121522;border-bottom:1px solid #3b2f63}
+.nav{flex:1}.nav button{background:transparent;color:#aaa;position:relative}
+.bdg{background:#ef4444;color:#fff;font-size:11px;border-radius:99px;padding:1px 6px;margin-left:4px}
 .wrap{max-width:1000px;margin:auto;padding:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 .item,.ord,.panel{background:#181b29;border:1px solid #3b2f63;border-radius:12px;padding:12px}
+.item{position:relative}
 .item img{width:100%;height:130px;object-fit:cover;border-radius:8px}
 .item h3{margin:8px 0 4px}.item p{color:#aaa;font-size:13px;min-height:36px}
 .price{color:#f0abfc;font-weight:800;font-size:17px}
-#mod{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
+.heart{position:absolute;top:8px;right:8px;background:#0009;border:0;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
+.out{opacity:.5}
+.st{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700}
+.st.new{background:#312e81;color:#a5b4fc}
+.st.accepted{background:#78350f;color:#fcd34d}
+.st.done{background:#14532d;color:#86efac}
+.st.canceled{background:#4c1d1d;color:#fca5a5}
+#mod{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:99}
 .err{color:#f87171;text-align:center;font-weight:700}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#6d28d9;padding:8px 16px;border-radius:8px;display:none}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#6d28d9;padding:8px 16px;border-radius:8px;display:none;z-index:100}
 #splash{position:fixed;inset:0;background:#0b0d14;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99}
-#splash h2{font-size:24px}
 </style></head><body>
+
 <div id="splash" hidden><h2 id="hi"></h2><p>Загрузка...</p></div>
+
 <div id="auth"><div class="card"><h1>🛍️ koch-shop</h1>
 <div class="tabs"><button id="tL" class="on" onclick="tab('login')">Вход</button><button id="tR" onclick="tab('reg')">Регистрация</button></div>
-<label>Логин<input id="u"></label><label>Пароль<input id="p" type="password"></label>
-<button class="p" style="width:100%" onclick="auth()">Войти</button><div class="err" id="err"></div>
+<label>Логин<input id="u"></label>
+<label>Пароль<input id="p" type="password"></label>
+<button class="p" style="width:100%" onclick="auth()">Войти</button>
+<div class="err" id="err"></div>
 </div></div>
+
 <div id="app" hidden>
 <div id="top"><b>🛍️ koch-shop</b><div class="nav" id="nav"></div><span id="un"></span><button onclick="out()">Выйти</button></div>
-<div class="wrap" id="v"></div></div>
-<div id="mod" hidden onclick="if(event.target==this)closeM()"></div><div id="toast"></div>
+<div class="wrap" id="v"></div>
+</div>
+
+<div id="mod" hidden onclick="if(event.target==this)closeM()"></div>
+<div id="toast"></div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 var FC={apiKey:"AIzaSyACryH80htnlFK2bpiGttTfjhuRK7Mw6Jc",authDomain:"koch-shop-ecfd0.firebaseapp.com",databaseURL:"https://koch-shop-ecfd0-default-rtdb.firebaseio.com",projectId:"koch-shop-ecfd0",storageBucket:"koch-shop-ecfd0.firebasestorage.app",messagingSenderId:"874216525065",appId:"1:874216525065:web:0a023005f177a205be17d8"};
-var S={},I={},O={},me=null,pg='cat',md='login',F,pic='',it0=null,SK='ks1';
+var S={},I={},O={},me=null,pg='cat',md='login',F,pic='',it0=null,SK='ks1',maxT=0;
+var ST={new:'Новый',accepted:'Принял',done:'Выдал',canceled:'Отменил'};
 function $(s){return document.querySelector(s)}
 function id(){return Math.random().toString(36).slice(2,7)+Date.now().toString(36).slice(-3)}
 function hs(s){var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return ''+h}
 function esc(s){return String(s||'').replace(/[<>"']/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function val(o){return Object.values(o||{})}
-function msg(t){var e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+function msg(t){var e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2000)}
+function beep(){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),200)}catch(e){}}
 function tab(m){md=m;$('#tL').className=m=='login'?'on':'';$('#tR').className=m=='reg'?'on':'';$('#err').textContent=''}
 function auth(){
 var u=$('#u').value.trim(),p=$('#p').value,e=$('#err');e.textContent='';
 if(u.length<3||p.length<4){e.textContent='Логин 3+, пароль 4+';return}
 if(md=='reg'){
  if(u.toLowerCase()=='admin'||val(S).some(x=>x.username.toLowerCase()==u.toLowerCase())){e.textContent='Логин занят';return}
- var k=id();F.ref('users/'+k).set({id:k,username:u,pass:hs(p),role:'user'}).then(()=>{enter(k,u,p)});
+ var k=id();F.ref('users/'+k).set({id:k,username:u,pass:hs(p),role:'user'}).then(()=>enter(k,u,p));
 }else{
  var f=val(S).find(x=>x.username.toLowerCase()==u.toLowerCase());
  if(!f&&u.toLowerCase()=='admin'&&p=='2016'){
   me={id:'admin',username:'admin',pass:hs('2016'),role:'admin'};
-  F.ref('users/admin').set(me);enter('admin');
-  return;
+  F.ref('users/admin').set(me);enter('admin');return;
  }
  if(!f||f.pass!=hs(p)){e.textContent='Неверный логин или пароль';return}
  enter(f.id);
@@ -72,57 +91,119 @@ if(!S[k])S[k]={id:k,username:u||'admin',pass:hs(p||'2016'),role:k=='admin'?'admi
 me=S[k];localStorage.setItem(SK,k);
 $('#hi').textContent='Добро пожаловать, '+me.username+'!';
 $('#splash').hidden=false;
-setTimeout(()=>{$('#splash').hidden=true;$('#auth').hidden=true;$('#app').hidden=false;pg='cat';draw()},1200);
+setTimeout(()=>{$('#splash').hidden=true;$('#auth').hidden=true;$('#app').hidden=false;pg='cat';draw()},1100);
 }
 function out(){me=null;localStorage.removeItem(SK);$('#app').hidden=true;$('#auth').hidden=false}
 function draw(){
- var a=me.role=='admin',t=[['cat','Каталог'],['my','Мои заказы']];
- if(a)t.push(['adm','Админ-панель']);
+ var a=me.role=='admin',nn=val(O).filter(x=>x.status=='new').length;
+ var t=[['cat','Каталог'],['my','Заказы'],['fav','❤️ Хочу']];
+ if(a)t.push(['adm','Админ'+(nn?' ('+nn+')':'')]);
  $('#nav').innerHTML=t.map(x=>`<button class="${pg==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');
  $('#un').textContent=me.username+(a?' (админ)':'');
- $('#v').innerHTML=pg=='cat'?cat():pg=='my'?my():adm();
+ $('#v').innerHTML=pg=='cat'?cat():pg=='my'?my():pg=='fav'?fav():adm();
 }
 function go(p){pg=p;draw()}
 function cat(){
  var a=me.role=='admin',arr=val(I).sort((x,y)=>(y.t||0)-(x.t||0));
  if(!arr.length)return '<h2>Каталог</h2><p>Товаров нет</p>';
- return '<h2>Каталог</h2><div class="grid">'+arr.map(x=>`<div class="item">
- ${x.img?`<img src="${esc(x.img)}">`:''}
- <h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p>
- <div class="price">${esc(x.price)} ₽</div>
- ${a?`<button class="d" onclick="delI('${x.id}')">Удалить</button>`:`<button class="p" onclick="ord('${x.id}')">Заказать</button>`}
+ return '<h2>Каталог</h2><div class="grid">'+arr.map(x=>{
+  let hv=me.favs&&me.favs[x.id],st=x.stock===false;
+  return `<div class="item ${st?'out':''}">
+   ${x.img?`<img src="${esc(x.img)}">`:''}
+   <button class="heart" onclick="fav('${x.id}')">${hv?'❤️':'🤍'}</button>
+   <h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p>
+   <div class="price">${esc(x.price)} ₽</div>
+   ${st?'<span class="err">Нет в наличии</span>':''}
+   ${a?`<button class="s" onclick="editI('${x.id}')">✏️</button> <button class="d" onclick="delI('${x.id}')">Удалить</button>`
+   :st?'':`<button class="p" onclick="ord('${x.id}')">Заказать</button>`}
+  </div>`}).join('')+'</div>';
+}
+function fav(k){
+ var f=(me.favs&&me.favs[k])?null:1;
+ F.ref('users/'+me.id+'/favs/'+k).set(f);
+}
+function fav2(){return ''}
+function fav(){
+ var arr=val(I).filter(x=>me.favs&&me.favs[x.id]);
+ if(!arr.length)return '<h2>❤️ Хочу</h2><p>Пока пусто</p>';
+ return '<h2>❤️ Хочу</h2><div class="grid">'+arr.map(x=>`<div class="item">
+  ${x.img?`<img src="${esc(x.img)}">`:''}
+  <h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p>
+  <div class="price">${esc(x.price)} ₽</div>
+  <button class="p" onclick="ord('${x.id}')">Заказать</button>
  </div>`).join('')+'</div>';
 }
 function my(){
  var arr=val(O).filter(x=>x.uid==me.id).sort((x,y)=>y.t-x.t);
  if(!arr.length)return '<h2>Мои заказы</h2><p>Заказов нет</p>';
  return '<h2>Мои заказы</h2>'+arr.map(x=>`<div class="ord"><b>${esc(x.item)}</b>
+ <span class="st ${x.status||'new'}">${ST[x.status]||'Новый'}</span>
  <p>Класс: ${esc(x.cls)} · Место: ${esc(x.place)}</p>
  <p>Ответ: ${esc(x.reply||'пока нет')}</p></div>`).join('');
 }
 function adm(){
  var h=`<h2>Админ-панель</h2><div class="panel"><h3>Добавить товар</h3>
  <input id="aT" placeholder="Название"><input id="aP" type="number" placeholder="Цена">
- <textarea id="aD" placeholder="Описание"></textarea><input id="aI" placeholder="Ссылка на фото">
+ <textarea id="aD" placeholder="Описание"></textarea>
+ <input id="aI" placeholder="Ссылка на фото">
  <input type="file" accept="image/*" onchange="fpic(this)">
  <button class="p" onclick="addI()">Добавить</button></div><h3>Заказы</h3>`;
  var arr=val(O).sort((x,y)=>y.t-x.t);
  if(!arr.length)h+='<p>Заказов нет</p>';
  return h+arr.map(x=>`<div class="ord"><b>${esc(x.item)}</b> от ${esc(x.user)}
+ <span class="st ${x.status||'new'}">${ST[x.status]||'Новый'}</span>
  <p>Класс: ${esc(x.cls)} · Место: ${esc(x.place)}</p>
- <textarea id="r_${x.id}">${esc(x.reply)}</textarea>
- <button class="p" onclick="rep('${x.id}')">Сохранить ответ</button></div>`).join('');
+ <select id="st_${x.id}" onchange="setSt('${x.id}',this.value)">
+  ${Object.keys(ST).map(k=>`<option value="${k}" ${x.status==k?'selected':''}>${ST[k]}</option>`).join('')}
+ </select>
+ <textarea id="r_${x.id}" placeholder="Ответ ученику">${esc(x.reply)}</textarea>
+ <button class="p" onclick="rep('${x.id}')">Сохранить</button></div>`).join('');
 }
-function fpic(i){var f=i.files[0];if(!f)return;var r=new FileReader;r.onload=()=>{pic=r.result;msg('Фото готово')};r.readAsDataURL(f)}
+function compImg(f,cb){
+ let r=new FileReader;
+ r.onload=e=>{let img=new Image;
+  img.onload=()=>{let c=document.createElement('canvas'),m=800,w=img.width,h=img.height;
+   if(w>m||h>m){if(w>h){h=h*m/w;w=m}else{w=w*m/h;h=m}}
+   c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+   cb(c.toDataURL('image/jpeg',.7));};
+  img.src=e.target.result;};
+ r.readAsDataURL(f);
+}
+function fpic(i){var f=i.files[0];if(!f)return;compImg(f,b=>{pic=b;msg('Фото сжато')})}
 function addI(){
  var t=$('#aT').value.trim(),p=$('#aP').value.trim();
- if(!t||!p){msg('Название и цена обязательны');return}
- var k=id();F.ref('items/'+k).set({id:k,title:t,price:p,desc:$('#aD').value,img:$('#aI').value||pic,t:Date.now()});
- pic='';msg('Добавлено');
+ if(!t||!p){msg('Нужны название и цена');return}
+ var k=id();F.ref('items/'+k).set({id:k,title:t,price:p,desc:$('#aD').value,img:$('#aI').value||pic,stock:true,t:Date.now()});
+ pic='';msg('Товар добавлен');
+}
+function editI(k){
+ var x=I[k];if(!x)return;
+ $('#mod').innerHTML=`<div class="mod"><h2>Редактировать</h2>
+ <input id="eT" value="${esc(x.title)}" placeholder="Название">
+ <input id="eP" value="${esc(x.price)}" type="number" placeholder="Цена">
+ <textarea id="eD" placeholder="Описание">${esc(x.desc||'')}</textarea>
+ <input id="eI" value="${esc(x.img&&x.img.length<300?x.img:'')}" placeholder="Ссылка на фото">
+ <label><input type="checkbox" id="eS" ${x.stock===false?'':'checked'} style="width:auto"> В наличии</label>
+ <input type="file" accept="image/*" onchange="fpic(this)">
+ <button class="p" onclick="saveEdit('${k}')">Сохранить</button>
+ <button onclick="closeM()">Отмена</button></div>`;
+ $('#mod').hidden=false;
+}
+function saveEdit(k){
+ var x=I[k];if(!x)return;
+ F.ref('items/'+k).update({
+  title:$('#eT').value.trim(),
+  price:$('#eP').value.trim(),
+  desc:$('#eD').value,
+  img:pic||$('#eI').value||x.img,
+  stock:$('#eS').checked
+ });
+ pic='';closeM();msg('Сохранено');
 }
 function delI(k){F.ref('items/'+k).remove()}
 function ord(k){
- it0=I[k];$('#mod').innerHTML=`<div class="mod"><h2>Заказ</h2>
+ it0=I[k];if(!it0||it0.stock===false)return;
+ $('#mod').innerHTML=`<div class="mod"><h2>Заказ</h2>
  <p><b>${esc(it0.title)}</b> — ${esc(it0.price)} ₽</p>
  <label>Класс (до 5-го)<input id="oc"></label>
  <label>Место встречи<input id="op"></label>
@@ -136,13 +217,19 @@ function send(){
  var n=parseInt(c,10);
  if(!c||isNaN(n)||n<1||n>5){e.textContent='Только классы до 5-го! Пример: 5Б';return}
  if(!pl){e.textContent='Укажи место встречи';return}
- var k=id();F.ref('orders/'+k).set({id:k,uid:me.id,user:me.username,item:it0.title,cls:c,place:pl,reply:'',t:Date.now()});
+ var k=id();F.ref('orders/'+k).set({id:k,uid:me.id,user:me.username,item:it0.title,cls:c,place:pl,status:'new',reply:'',t:Date.now()});
  closeM();msg('Заказ оформлен!');go('my');
 }
-function rep(k){var r=document.getElementById('r_'+k).value;F.ref('orders/'+k+'/reply').set(r);msg('Сохранено')}
+function setSt(k,v){F.ref('orders/'+k+'/status').set(v)}
+function rep(k){F.ref('orders/'+k+'/reply').set($('#r_'+k).value);msg('Сохранено')}
 firebase.initializeApp(FC);F=firebase.database();
 F.ref('users/admin').once('value',s=>{if(!s.exists())F.ref('users/admin').set({id:'admin',username:'admin',pass:hs('2016'),role:'admin'})});
 F.ref('users').on('value',s=>{S=s.val()||{};var k=localStorage.getItem(SK);if(k&&S[k]){me=S[k];$('#auth').hidden=true;$('#app').hidden=false;draw()}});
 F.ref('items').on('value',s=>{I=s.val()||{};if(me)draw()});
-F.ref('orders').on('value',s=>{O=s.val()||{};if(me)draw()});
+F.ref('orders').on('value',s=>{
+ var v=s.val()||{},mt=0;
+ val(v).forEach(o=>{if((o.t||0)>mt)mt=o.t});
+ if(maxT&&mt>maxT&&me&&me.role=='admin'){beep();if(navigator.vibrate)navigator.vibrate(200);msg('🔔 Новый заказ!')}
+ maxT=mt;O=v;if(me)draw();
+});
 </script></body></html>
