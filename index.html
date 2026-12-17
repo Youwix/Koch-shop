@@ -1,74 +1,148 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>koch-shop</title><style>
-*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;background:#08090d;color:#e5e7eb;overflow-x:hidden}[hidden]{display:none!important}
-body::before{content:"";position:fixed;inset:-50%;z-index:-2;background:radial-gradient(circle at 20% 20%,#6366f1,transparent 35%),radial-gradient(circle at 80% 30%,#ec4899,transparent 35%),radial-gradient(circle at 50% 85%,#06b6d4,transparent 35%);opacity:.22;filter:blur(70px);animation:orb 14s ease-in-out infinite alternate}
-@keyframes orb{0%{transform:rotate(0deg) scale(1)}100%{transform:rotate(25deg) scale(1.15)}}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,9,13,.4),#08090d)}
-input,select,textarea,button{font:inherit;color:#e5e7eb;border-radius:10px;border:1px solid rgba(139,92,246,.28);background:rgba(20,23,34,.8);padding:9px}
-input,select,textarea{width:100%;margin-top:4px;transition:.2s}select{width:auto}
-input:focus,select:focus,textarea:focus{border-color:#a78bfa;box-shadow:0 0 14px rgba(139,92,246,.45);outline:none}
-button{border:0;background:rgba(37,41,56,.9);font-weight:700;padding:10px 15px;cursor:pointer;transition:.2s}
-button:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
-button.p{background:linear-gradient(135deg,#6366f1,#8b5cf6 50%,#ec4899);color:#fff;box-shadow:0 0 18px rgba(139,92,246,.4)}
-button.p:hover{box-shadow:0 0 26px rgba(236,72,153,.65)}
-button.d{background:rgba(127,29,29,.45);color:#fca5a5;border:1px solid rgba(248,113,113,.3)}.full{width:100%}
-label{display:block;color:#9ca3af;font-size:13px;font-weight:700;margin:0 0 10px}
-.err{color:#f87171;text-align:center;font-weight:700;min-height:16px}
-#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.card,.mod{background:rgba(22,25,36,.82);backdrop-filter:blur(16px);border:1px solid rgba(139,92,246,.35);border-radius:18px;padding:24px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 30px rgba(139,92,246,.15);animation:pop .3s ease}
-@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
-.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{flex:1;background:rgba(37,41,56,.8);color:#9ca3af}
-.tabs button.on,.nav button.on{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;box-shadow:0 0 16px rgba(139,92,246,.5)}
-h1{text-align:center;margin:0 0 16px;font-size:22px;background:linear-gradient(90deg,#a5b4fc,#f0abfc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-#splash{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(139,92,246,.25),transparent 55%),#08090d}
-.splash-ring{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#141721;border:3px solid #a78bfa;font-size:42px;overflow:hidden;box-shadow:0 0 35px rgba(139,92,246,.8);animation:pulse 1.5s infinite alternate}
-@keyframes pulse{from{box-shadow:0 0 18px rgba(139,92,246,.5)}to{box-shadow:0 0 45px rgba(236,72,153,.9)}}
-.splash-ring img{width:100%;height:100%;object-fit:cover}
-.splash-hi{margin-top:20px;font-size:21px;font-weight:800;text-align:center;background:linear-gradient(90deg,#c4b5fd,#f0abfc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.splash-sub{margin-top:6px;color:#9ca3af;font-size:13px}
-.splash-bar{margin-top:20px;width:170px;height:4px;border-radius:99px;background:#1e2230;overflow:hidden}
-.splash-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#6366f1,#ec4899);animation:bar 1.4s infinite}
-@keyframes bar{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
-#top{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:rgba(12,14,22,.8);backdrop-filter:blur(14px);border-bottom:1px solid rgba(139,92,246,.25)}
-.brand{font-weight:800;font-size:18px;background:linear-gradient(90deg,#a5b4fc,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav{flex:1;display:flex;gap:6px;flex-wrap:wrap}.nav button{background:transparent;color:#9ca3af;padding:8px 13px}
-.uinfo{display:inline-flex;align-items:center;gap:6px;font-weight:700}.uinfo img,.ava{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#252938;display:inline-flex;align-items:center;justify-content:center;border:2px solid #8b5cf6;box-shadow:0 0 10px rgba(139,92,246,.5)}
-.wrap{max-width:1100px;margin:0 auto;padding:18px}h2{font-size:21px;margin:0 0 16px;color:#f3f4f6}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.item,.panel,.ord{background:rgba(22,25,36,.78);backdrop-filter:blur(10px);border:1px solid rgba(139,92,246,.22);border-radius:16px;transition:.25s}
-.item{overflow:hidden;display:flex;flex-direction:column;position:relative}
-.item::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#6366f1,#ec4899,#06b6d4);opacity:.7}
-.item:hover{transform:translateY(-6px);border-color:#a78bfa;box-shadow:0 14px 34px rgba(139,92,246,.28)}
-.item .im{aspect-ratio:4/3;background:#12141d;display:flex;align-items:center;justify-content:center;color:#4b5263;overflow:hidden}
-.item .im img{width:100%;height:100%;object-fit:cover;transition:.45s}.item:hover .im img{transform:scale(1.09)}
-.item .bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.item h3{margin:0;font-size:16px}.item p{margin:0;color:#9ca3af;font-size:13px;flex:1}
-.ft,.top2,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.price{font-size:18px;font-weight:800;color:#f0abfc;text-shadow:0 0 14px rgba(240,171,252,.45)}
-.panel{padding:18px;margin-bottom:16px}.panel h3{margin:0 0 12px;font-size:16px}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.fg .s2{grid-column:1/-1}
-.ord{padding:15px;margin-bottom:12px}.ord:hover{border-color:rgba(139,92,246,.6)}
-.mt{font-size:13px;color:#9ca3af;margin:6px 0}.mt b{color:#f3f4f6}
-.st{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;text-transform:uppercase}
-.new{background:rgba(49,46,129,.8);color:#a5b4fc;box-shadow:0 0 10px rgba(99,102,241,.4)}
-.answered{background:rgba(66,45,13,.8);color:#fbbf24;box-shadow:0 0 10px rgba(251,191,36,.3)}
-.done{background:rgba(20,83,45,.8);color:#86efac}.rejected{background:rgba(76,29,29,.8);color:#fca5a5}
-.rep{background:rgba(12,14,22,.7);border-left:3px solid #ec4899;padding:9px 11px;border-radius:8px;font-size:13px}
-.mut{color:#6b7280;font-style:italic;border-left-color:#374151}
-.row{padding:12px 0;border-bottom:1px solid rgba(139,92,246,.15);justify-content:flex-start}.row:last-child{border-bottom:0}
-.row .t{width:46px;height:46px;border-radius:10px;background:#12141d;overflow:hidden;flex:0 0 46px;display:flex;align-items:center;justify-content:center;color:#4b5263}
-.row .t img{width:100%;height:100%;object-fit:cover}.row .m{flex:1;min-width:0;font-size:13px;color:#9ca3af}.row .m b{color:#f3f4f6;font-size:14px}
-.empty{padding:34px;text-align:center;color:#6b7280;background:rgba(22,25,36,.7);border:1px dashed rgba(139,92,246,.3);border-radius:16px}
-#mod{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:200}
-#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120%);background:rgba(30,34,48,.95);color:#fff;padding:11px 20px;border-radius:12px;font-weight:700;z-index:300;opacity:0;transition:.25s;pointer-events:none;border:1px solid #8b5cf6;box-shadow:0 0 20px rgba(139,92,246,.5)}
-#toast.on{transform:translate(-50%,0);opacity:1}
-#errd{position:fixed;left:4px;right:4px;bottom:4px;background:#7f1d1d;color:#fff;padding:10px;font:12px monospace;border-radius:8px;z-index:999;white-space:pre-wrap;display:none}
-.avab{width:74px;height:74px;border-radius:50%;overflow:hidden;background:#12141d;display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 74px;border:2px solid #8b5cf6;box-shadow:0 0 18px rgba(139,92,246,.5)}
-.avab img{width:100%;height:100%;object-fit:cover}
-@media(max-width:600px){.fg{grid-template-columns:1fr}}
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>koch-shop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px Arial;background:#0b0d14;color:#eee}
+[hidden]{display:none!important}
+input,textarea,select,button{font:inherit;color:#eee;border-radius:8px;border:1px solid #3b2f63;background:#151826;padding:8px}
+input,textarea,select{width:100%;margin:4px 0 10px}
+button{border:0;background:#252938;padding:9px 14px;font-weight:700;cursor:pointer}
+.p{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff}
+.d{background:#4c1d1d;color:#fca5a5}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle,#2a1d4d,#0b0d14)}
+.card,.mod{background:#181b29;border:1px solid #6d28d9;border-radius:14px;padding:20px;width:100%;max-width:360px;box-shadow:0 0 25px #6d28d955}
+h1,h2{text-align:center;background:linear-gradient(90deg,#a5b4fc,#f0abfc);-webkit-background-clip:text;color:transparent}
+.tabs,.nav{display:flex;gap:6px;flex-wrap:wrap}
+.tabs{margin-bottom:12px}.tabs button{flex:1;background:#232738;color:#aaa}
+.on{background:linear-gradient(135deg,#6366f1,#ec4899)!important;color:#fff!important}
+#top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px;background:#121522;border-bottom:1px solid #3b2f63}
+.nav{flex:1}.nav button{background:transparent;color:#aaa}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.item,.ord,.panel{background:#181b29;border:1px solid #3b2f63;border-radius:12px;padding:12px}
+.item img{width:100%;height:130px;object-fit:cover;border-radius:8px}
+.item h3{margin:8px 0 4px}.item p{color:#aaa;font-size:13px;min-height:36px}
+.price{color:#f0abfc;font-weight:800;font-size:17px}
+#mod{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
+.err{color:#f87171;text-align:center;font-weight:700}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#6d28d9;padding:8px 16px;border-radius:8px;display:none}
+#splash{position:fixed;inset:0;background:#0b0d14;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99}
+#splash h2{font-size:24px}
 </style></head><body>
-<div id="splash" hidden><div class="splash-ring" id="splashRing">👤</div><div class="splash-hi" id="splashHi">Добро пожаловать!</div><div class="splash-sub">Загрузка каталога...</div><div class="splash-bar"><i></i></div></div>
-<div id="auth"><div class="card"><h1>🛍️ koch-shop</h1><div class="tabs"><button id="tL" class="on" onclick="swTab('login')">Вход</button><button id="tR" onclick="swTab('register')">Регистрация</button></div><label>Логин<input id="u" autocomplete="off"></label><label>Пароль<input id="p" type="password" autocomplete="off"></label><button class="p full" onclick="doAuth()">Войти</button><div class="err" id="err"></div></div></div>
-<div id="app" hidden><div id="top"><div class="brand">🛍️ koch-shop</div><div class="nav" id="nav"></div><span class="uinfo" id="uinfo"></span><button onclick="logout()">Выйти</button></div><div class="wrap" id="view"></div></div>
-<div id="mod" hidden onclick="if(event.target===this)closeM()"></div><div id="toast"></div><div id="errd"></div>
+<div id="splash" hidden><h2 id="hi"></h2><p>Загрузка...</p></div>
+<div id="auth"><div class="card"><h1>🛍️ koch-shop</h1>
+<div class="tabs"><button id="tL" class="on" onclick="tab('login')">Вход</button><button id="tR" onclick="tab('reg')">Регистрация</button></div>
+<label>Логин<input id="u"></label><label>Пароль<input id="p" type="password"></label>
+<button class="p" style="width:100%" onclick="auth()">Войти</button><div class="err" id="err"></div>
+</div></div>
+<div id="app" hidden>
+<div id="top"><b>🛍️ koch-shop</b><div class="nav" id="nav"></div><span id="un"></span><button onclick="out()">Выйти</button></div>
+<div class="wrap" id="v"></div></div>
+<div id="mod" hidden onclick="if(event.target==this)closeM()"></div><div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+var FC={apiKey:"AIzaSyACryH80htnlFK2bpiGttTfjhuRK7Mw6Jc",authDomain:"koch-shop-ecfd0.firebaseapp.com",databaseURL:"https://koch-shop-ecfd0-default-rtdb.firebaseio.com",projectId:"koch-shop-ecfd0",storageBucket:"koch-shop-ecfd0.firebasestorage.app",messagingSenderId:"874216525065",appId:"1:874216525065:web:0a023005f177a205be17d8"};
+var S={},I={},O={},me=null,pg='cat',md='login',F,pic='',it0=null,SK='ks1';
+function $(s){return document.querySelector(s)}
+function id(){return Math.random().toString(36).slice(2,7)+Date.now().toString(36).slice(-3)}
+function hs(s){var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return ''+h}
+function esc(s){return String(s||'').replace(/[<>"']/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function val(o){return Object.values(o||{})}
+function msg(t){var e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+function tab(m){md=m;$('#tL').className=m=='login'?'on':'';$('#tR').className=m=='reg'?'on':'';$('#err').textContent=''}
+function auth(){
+var u=$('#u').value.trim(),p=$('#p').value,e=$('#err');e.textContent='';
+if(u.length<3||p.length<4){e.textContent='Логин 3+, пароль 4+';return}
+if(md=='reg'){
+ if(u.toLowerCase()=='admin'||val(S).some(x=>x.username.toLowerCase()==u.toLowerCase())){e.textContent='Логин занят';return}
+ var k=id();F.ref('users/'+k).set({id:k,username:u,pass:hs(p),role:'user'}).then(()=>{enter(k,u,p)});
+}else{
+ var f=val(S).find(x=>x.username.toLowerCase()==u.toLowerCase());
+ if(!f&&u.toLowerCase()=='admin'&&p=='2016'){
+  me={id:'admin',username:'admin',pass:hs('2016'),role:'admin'};
+  F.ref('users/admin').set(me);enter('admin');
+  return;
+ }
+ if(!f||f.pass!=hs(p)){e.textContent='Неверный логин или пароль';return}
+ enter(f.id);
+}}
+function enter(k,u,p){
+if(!S[k])S[k]={id:k,username:u||'admin',pass:hs(p||'2016'),role:k=='admin'?'admin':'user'};
+me=S[k];localStorage.setItem(SK,k);
+$('#hi').textContent='Добро пожаловать, '+me.username+'!';
+$('#splash').hidden=false;
+setTimeout(()=>{$('#splash').hidden=true;$('#auth').hidden=true;$('#app').hidden=false;pg='cat';draw()},1200);
+}
+function out(){me=null;localStorage.removeItem(SK);$('#app').hidden=true;$('#auth').hidden=false}
+function draw(){
+ var a=me.role=='admin',t=[['cat','Каталог'],['my','Мои заказы']];
+ if(a)t.push(['adm','Админ-панель']);
+ $('#nav').innerHTML=t.map(x=>`<button class="${pg==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');
+ $('#un').textContent=me.username+(a?' (админ)':'');
+ $('#v').innerHTML=pg=='cat'?cat():pg=='my'?my():adm();
+}
+function go(p){pg=p;draw()}
+function cat(){
+ var a=me.role=='admin',arr=val(I).sort((x,y)=>(y.t||0)-(x.t||0));
+ if(!arr.length)return '<h2>Каталог</h2><p>Товаров нет</p>';
+ return '<h2>Каталог</h2><div class="grid">'+arr.map(x=>`<div class="item">
+ ${x.img?`<img src="${esc(x.img)}">`:''}
+ <h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p>
+ <div class="price">${esc(x.price)} ₽</div>
+ ${a?`<button class="d" onclick="delI('${x.id}')">Удалить</button>`:`<button class="p" onclick="ord('${x.id}')">Заказать</button>`}
+ </div>`).join('')+'</div>';
+}
+function my(){
+ var arr=val(O).filter(x=>x.uid==me.id).sort((x,y)=>y.t-x.t);
+ if(!arr.length)return '<h2>Мои заказы</h2><p>Заказов нет</p>';
+ return '<h2>Мои заказы</h2>'+arr.map(x=>`<div class="ord"><b>${esc(x.item)}</b>
+ <p>Класс: ${esc(x.cls)} · Место: ${esc(x.place)}</p>
+ <p>Ответ: ${esc(x.reply||'пока нет')}</p></div>`).join('');
+}
+function adm(){
+ var h=`<h2>Админ-панель</h2><div class="panel"><h3>Добавить товар</h3>
+ <input id="aT" placeholder="Название"><input id="aP" type="number" placeholder="Цена">
+ <textarea id="aD" placeholder="Описание"></textarea><input id="aI" placeholder="Ссылка на фото">
+ <input type="file" accept="image/*" onchange="fpic(this)">
+ <button class="p" onclick="addI()">Добавить</button></div><h3>Заказы</h3>`;
+ var arr=val(O).sort((x,y)=>y.t-x.t);
+ if(!arr.length)h+='<p>Заказов нет</p>';
+ return h+arr.map(x=>`<div class="ord"><b>${esc(x.item)}</b> от ${esc(x.user)}
+ <p>Класс: ${esc(x.cls)} · Место: ${esc(x.place)}</p>
+ <textarea id="r_${x.id}">${esc(x.reply)}</textarea>
+ <button class="p" onclick="rep('${x.id}')">Сохранить ответ</button></div>`).join('');
+}
+function fpic(i){var f=i.files[0];if(!f)return;var r=new FileReader;r.onload=()=>{pic=r.result;msg('Фото готово')};r.readAsDataURL(f)}
+function addI(){
+ var t=$('#aT').value.trim(),p=$('#aP').value.trim();
+ if(!t||!p){msg('Название и цена обязательны');return}
+ var k=id();F.ref('items/'+k).set({id:k,title:t,price:p,desc:$('#aD').value,img:$('#aI').value||pic,t:Date.now()});
+ pic='';msg('Добавлено');
+}
+function delI(k){F.ref('items/'+k).remove()}
+function ord(k){
+ it0=I[k];$('#mod').innerHTML=`<div class="mod"><h2>Заказ</h2>
+ <p><b>${esc(it0.title)}</b> — ${esc(it0.price)} ₽</p>
+ <label>Класс (до 5-го)<input id="oc"></label>
+ <label>Место встречи<input id="op"></label>
+ <div class="err" id="oe"></div>
+ <button onclick="closeM()">Отмена</button> <button class="p" onclick="send()">Заказать</button></div>`;
+ $('#mod').hidden=false;
+}
+function closeM(){$('#mod').hidden=true;$('#mod').innerHTML=''}
+function send(){
+ var c=$('#oc').value.trim(),pl=$('#op').value.trim(),e=$('#oe');e.textContent='';
+ var n=parseInt(c,10);
+ if(!c||isNaN(n)||n<1||n>5){e.textContent='Только классы до 5-го! Пример: 5Б';return}
+ if(!pl){e.textContent='Укажи место встречи';return}
+ var k=id();F.ref('orders/'+k).set({id:k,uid:me.id,user:me.username,item:it0.title,cls:c,place:pl,reply:'',t:Date.now()});
+ closeM();msg('Заказ оформлен!');go('my');
+}
+function rep(k){var r=document.getElementById('r_'+k).value;F.ref('orders/'+k+'/reply').set(r);msg('Сохранено')}
+firebase.initializeApp(FC);F=firebase.database();
+F.ref('users/admin').once('value',s=>{if(!s.exists())F.ref('users/admin').set({id:'admin',username:'admin',pass:hs('2016'),role:'admin'})});
+F.ref('users').on('value',s=>{S=s.val()||{};var k=localStorage.getItem(SK);if(k&&S[k]){me=S[k];$('#auth').hidden=true;$('#app').hidden=false;draw()}});
+F.ref('items').on('value',s=>{I=s.val()||{};if(me)draw()});
+F.ref('orders').on('value',s=>{O=s.val()||{};if(me)draw()});
+</script></body></html>
