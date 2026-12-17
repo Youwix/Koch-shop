@@ -12,13 +12,13 @@ button{border:0;background:#252938;padding:9px 12px;font-weight:700;cursor:point
 .s{background:#1e293b;color:#93c5fd;padding:6px 10px;font-size:12px}
 #auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle,#2a1d4d,#0b0d14)}
 .card,.mod{background:#181b29;border:1px solid #6d28d9;border-radius:14px;padding:18px;width:100%;max-width:380px;box-shadow:0 0 25px #6d28d955}
+.mod{max-height:85vh;overflow:auto}
 h1,h2{text-align:center;background:linear-gradient(90deg,#a5b4fc,#f0abfc);-webkit-background-clip:text;color:transparent}
 .tabs,.nav{display:flex;gap:6px;flex-wrap:wrap}
 .tabs{margin-bottom:12px}.tabs button{flex:1;background:#232738;color:#aaa}
 .on{background:linear-gradient(135deg,#6366f1,#ec4899)!important;color:#fff!important}
 #top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#121522;border-bottom:1px solid #3b2f63}
-.nav{flex:1}.nav button{background:transparent;color:#aaa;position:relative}
-.bdg{background:#ef4444;color:#fff;font-size:11px;border-radius:99px;padding:1px 6px;margin-left:4px}
+.nav{flex:1}.nav button{background:transparent;color:#aaa}
 .wrap{max-width:1000px;margin:auto;padding:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 .item,.ord,.panel{background:#181b29;border:1px solid #3b2f63;border-radius:12px;padding:12px}
@@ -33,6 +33,9 @@ h1,h2{text-align:center;background:linear-gradient(90deg,#a5b4fc,#f0abfc);-webki
 .st.accepted{background:#78350f;color:#fcd34d}
 .st.done{background:#14532d;color:#86efac}
 .st.canceled{background:#4c1d1d;color:#fca5a5}
+.rv{font-size:12px;color:#fbbf24;margin-top:6px;cursor:pointer}
+.one{border-bottom:1px solid #3b2f63;padding:8px 0;font-size:13px}
+.one p{margin:4px 0 0;color:#ccc}
 #mod{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:99}
 .err{color:#f87171;text-align:center;font-weight:700}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#6d28d9;padding:8px 16px;border-radius:8px;display:none;z-index:100}
@@ -61,7 +64,7 @@ h1,h2{text-align:center;background:linear-gradient(90deg,#a5b4fc,#f0abfc);-webki
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 var FC={apiKey:"AIzaSyACryH80htnlFK2bpiGttTfjhuRK7Mw6Jc",authDomain:"koch-shop-ecfd0.firebaseapp.com",databaseURL:"https://koch-shop-ecfd0-default-rtdb.firebaseio.com",projectId:"koch-shop-ecfd0",storageBucket:"koch-shop-ecfd0.firebasestorage.app",messagingSenderId:"874216525065",appId:"1:874216525065:web:0a023005f177a205be17d8"};
-var S={},I={},O={},me=null,pg='cat',md='login',F,pic='',it0=null,SK='ks1',maxT=0;
+var S={},I={},O={},R={},me=null,pg='cat',md='login',F,pic='',it0=null,SK='ks1',maxT=0;
 var ST={new:'Новый',accepted:'Принял',done:'Выдал',canceled:'Отменил'};
 function $(s){return document.querySelector(s)}
 function id(){return Math.random().toString(36).slice(2,7)+Date.now().toString(36).slice(-3)}
@@ -103,27 +106,28 @@ function draw(){
  $('#v').innerHTML=pg=='cat'?cat():pg=='my'?my():pg=='fav'?fav():adm();
 }
 function go(p){pg=p;draw()}
+function avg(k){
+ var a=val(R[k]),s=0;a.forEach(x=>s+=(+x.r||0));
+ return a.length?{avg:(s/a.length).toFixed(1),n:a.length}:{avg:'—',n:0};
+}
 function cat(){
  var a=me.role=='admin',arr=val(I).sort((x,y)=>(y.t||0)-(x.t||0));
  if(!arr.length)return '<h2>Каталог</h2><p>Товаров нет</p>';
  return '<h2>Каталог</h2><div class="grid">'+arr.map(x=>{
-  let hv=me.favs&&me.favs[x.id],st=x.stock===false;
+  let hv=me.favs&&me.favs[x.id],st=x.stock===false,av=avg(x.id);
   return `<div class="item ${st?'out':''}">
    ${x.img?`<img src="${esc(x.img)}">`:''}
    <button class="heart" onclick="fav('${x.id}')">${hv?'❤️':'🤍'}</button>
    <h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p>
    <div class="price">${esc(x.price)} ₽</div>
+   <div class="rv" onclick="openR('${x.id}')">⭐ ${av.avg} (${av.n}) · 💬 отзывы</div>
    ${st?'<span class="err">Нет в наличии</span>':''}
    ${a?`<button class="s" onclick="editI('${x.id}')">✏️</button> <button class="d" onclick="delI('${x.id}')">Удалить</button>`
    :st?'':`<button class="p" onclick="ord('${x.id}')">Заказать</button>`}
   </div>`}).join('')+'</div>';
 }
-function fav(k){
- var f=(me.favs&&me.favs[k])?null:1;
- F.ref('users/'+me.id+'/favs/'+k).set(f);
-}
-function fav2(){return ''}
-function fav(){
+function fav(k){F.ref('users/'+me.id+'/favs/'+k).set((me.favs&&me.favs[k])?null:1)}
+function favw(){
  var arr=val(I).filter(x=>me.favs&&me.favs[x.id]);
  if(!arr.length)return '<h2>❤️ Хочу</h2><p>Пока пусто</p>';
  return '<h2>❤️ Хочу</h2><div class="grid">'+arr.map(x=>`<div class="item">
@@ -133,6 +137,29 @@ function fav(){
   <button class="p" onclick="ord('${x.id}')">Заказать</button>
  </div>`).join('')+'</div>';
 }
+function fav(){return favw()}
+function openR(k){
+ var x=I[k];if(!x)return;
+ var list=val(R[k]).sort((a,b)=>b.d-a.d),my=R[k]&&R[k][me.id],a=me.role=='admin';
+ $('#mod').innerHTML=`<div class="mod"><h2>Отзывы: ${esc(x.title)}</h2>
+ <div>${list.length?list.map(v=>`<div class="one">
+  <b>${esc(v.u)}</b> ${'★'.repeat(v.r)+'☆'.repeat(5-v.r)}
+  ${a?`<button class="d" style="padding:2px 6px" onclick="delR('${k}','${v.uid}')">×</button>`:''}
+  <p>${esc(v.t)}</p></div>`).join(''):'<p>Отзывов пока нет</p>'}</div>
+ <h3>Оставить отзыв</h3>
+ <select id="rS">${[5,4,3,2,1].map(n=>`<option value="${n}" ${my&&my.r==n?'selected':''}>${'★'.repeat(n)} (${n})</option>`).join('')}</select>
+ <textarea id="rT" placeholder="Ваш отзыв...">${esc(my?my.t:'')}</textarea>
+ <button class="p" onclick="sendR('${k}')">Отправить</button>
+ <button onclick="closeM()">Закрыть</button></div>`;
+ $('#mod').hidden=false;
+}
+function sendR(k){
+ var r=+$('#rS').value,t=$('#rT').value.trim();
+ if(!t){msg('Напиши текст отзыва');return}
+ F.ref('reviews/'+k+'/'+me.id).set({uid:me.id,u:me.username,r:r,t:t,d:Date.now()});
+ msg('Спасибо за отзыв!');closeM();
+}
+function delR(k,u){if(confirm('Удалить отзыв?'))F.ref('reviews/'+k+'/'+u).remove()}
 function my(){
  var arr=val(O).filter(x=>x.uid==me.id).sort((x,y)=>y.t-x.t);
  if(!arr.length)return '<h2>Мои заказы</h2><p>Заказов нет</p>';
@@ -179,9 +206,9 @@ function addI(){
 function editI(k){
  var x=I[k];if(!x)return;
  $('#mod').innerHTML=`<div class="mod"><h2>Редактировать</h2>
- <input id="eT" value="${esc(x.title)}" placeholder="Название">
- <input id="eP" value="${esc(x.price)}" type="number" placeholder="Цена">
- <textarea id="eD" placeholder="Описание">${esc(x.desc||'')}</textarea>
+ <input id="eT" value="${esc(x.title)}">
+ <input id="eP" value="${esc(x.price)}" type="number">
+ <textarea id="eD">${esc(x.desc||'')}</textarea>
  <input id="eI" value="${esc(x.img&&x.img.length<300?x.img:'')}" placeholder="Ссылка на фото">
  <label><input type="checkbox" id="eS" ${x.stock===false?'':'checked'} style="width:auto"> В наличии</label>
  <input type="file" accept="image/*" onchange="fpic(this)">
@@ -191,16 +218,10 @@ function editI(k){
 }
 function saveEdit(k){
  var x=I[k];if(!x)return;
- F.ref('items/'+k).update({
-  title:$('#eT').value.trim(),
-  price:$('#eP').value.trim(),
-  desc:$('#eD').value,
-  img:pic||$('#eI').value||x.img,
-  stock:$('#eS').checked
- });
+ F.ref('items/'+k).update({title:$('#eT').value.trim(),price:$('#eP').value.trim(),desc:$('#eD').value,img:pic||$('#eI').value||x.img,stock:$('#eS').checked});
  pic='';closeM();msg('Сохранено');
 }
-function delI(k){F.ref('items/'+k).remove()}
+function delI(k){F.ref('items/'+k).remove();F.ref('reviews/'+k).remove()}
 function ord(k){
  it0=I[k];if(!it0||it0.stock===false)return;
  $('#mod').innerHTML=`<div class="mod"><h2>Заказ</h2>
@@ -226,6 +247,7 @@ firebase.initializeApp(FC);F=firebase.database();
 F.ref('users/admin').once('value',s=>{if(!s.exists())F.ref('users/admin').set({id:'admin',username:'admin',pass:hs('2016'),role:'admin'})});
 F.ref('users').on('value',s=>{S=s.val()||{};var k=localStorage.getItem(SK);if(k&&S[k]){me=S[k];$('#auth').hidden=true;$('#app').hidden=false;draw()}});
 F.ref('items').on('value',s=>{I=s.val()||{};if(me)draw()});
+F.ref('reviews').on('value',s=>{R=s.val()||{};if(me)draw()});
 F.ref('orders').on('value',s=>{
  var v=s.val()||{},mt=0;
  val(v).forEach(o=>{if((o.t||0)>mt)mt=o.t});
